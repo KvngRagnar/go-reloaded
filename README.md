@@ -1,35 +1,153 @@
-# go-reloaded
-Handles basic string transformation
+# Go Reloaded
 
-    Every instance of (hex) should replace the word before with the decimal version of the word (in this case the word will always be a hexadecimal number). (Ex: "1E (hex) files were added" -> "30 files were added")
+A command-line text-processing utility written in **Go**. It reads text from an input file, applies a set of transformations, and writes the processed result to an output file.
 
-    Every instance of (bin) should replace the word before with the decimal version of the word (in this case the word will always be a binary number). (Ex: "It has been 10 (bin) years" -> "It has been 2 years")
+The project focuses on string manipulation, file handling, modular functions, and text formatting.
 
-    Every instance of (up) converts the word before with the Uppercase version of it. (Ex: "Ready, set, go (up) !" -> "Ready, set, GO!")
+## Features
 
-    Every instance of (low) converts the word before with the Lowercase version of it. (Ex: "I should stop SHOUTING (low)" -> "I should stop shouting")
+### 1. Number Conversion
 
-    Every instance of (cap) converts the word before with the capitalized version of it. (Ex: "Welcome to the Brooklyn bridge (cap)" -> "Welcome to the Brooklyn Bridge")
+- Convert hexadecimal values marked with `(hex)` into decimal numbers.
+- Convert binary values marked with `(bin)` into decimal numbers.
 
-        For (low), (up), (cap) if a number appears next to it, like so: (low, <number>) it turns the previously specified number of words in lowercase, uppercase or capitalized accordingly. (Ex: "This is so exciting (up, 2)" -> "This is SO EXCITING")
+Example:
 
-    Every instance of the punctuations ., ,, !, ?, : and ; should be close to the previous word and with space apart from the next one. (Ex: "I was sitting over there ,and then BAMM !!" -> "I was sitting over there, and then BAMM!!").
+```text
+Input:  1E (hex) files were added
+Output: 30 files were added
+```
 
-        Except if there are groups of punctuation like: ... or !?. In this case the program should format the text as in the following example: "I was thinking ... You were right" -> "I was thinking... You were right".
+```text
+Input:  It has been 10 (bin) years
+Output: It has been 2 years
+```
 
-    The punctuation mark ' will always be found with another instance of it and they should be placed to the right and left of the word in the middle of them, without any spaces. (Ex: "I am exactly how they describe me: ' awesome '" -> "I am exactly how they describe me: 'awesome'")
+### 2. Case Transformations
 
-        If there are more than one word between the two ' ' marks, the program should place the marks next to the corresponding words (Ex: "As Elton John said: ' I am the most well-known homosexual in the world '" -> "As Elton John said: 'I am the most well-known homosexual in the world'")
+Apply case transformations using markers in the input text:
 
-    Every instance of a should be turned into an if the next word begins with a vowel (a, e, i, o, u) or a h. (Ex: "There it was. A amazing rock!" -> "There it was. An amazing rock!").
+| Marker | Behaviour |
+|---|---|
+| `(up)` | Converts the preceding word to uppercase |
+| `(low)` | Converts the preceding word to lowercase |
+| `(cap)` | Capitalizes the preceding word |
+| `(up, n)` | Converts the preceding n words to uppercase |
+| `(low, n)` | Converts the preceding n words to lowercase |
+| `(cap, n)` | Capitalizes the preceding n words |
 
+Example:
 
+```text
+Input:  This is so exciting (up, 2)
+Output: This is SO EXCITING
+```
 
-    Three transformations and a main file
+### 3. Punctuation Formatting
 
-    1. A func that modifies cases (up, low, cap) and the instruction after them and converts hex and bin to decimal numbers
+The processor formats punctuation by removing unnecessary spaces before punctuation marks and ensuring appropriate spacing after them.
 
-    2. A func that fixes punctuations and quotes and either adds or remove white spaces after 
+It also handles groups of punctuation marks, such as `...` and `!?`.
 
-    3. A func that appends "a" to consonants and "an" to vowels
+### 4. Quote Formatting
 
+The processor adjusts paired single quotation marks so that quoted text is formatted without unnecessary spaces immediately inside the quotation marks.
+
+### 5. Article Correction
+
+Corrects the article `a` to `an` when the following word begins with a vowel or `h`, according to the project specification.
+
+Example:
+
+```text
+Input:  A amazing rock
+Output: An amazing rock
+```
+
+## Built With
+
+- **Go**
+- Go standard library
+- File input and output
+- String processing
+- Regular expressions
+
+## Getting Started
+
+### Prerequisites
+
+- Go installed on your machine
+
+Check your installation:
+
+```bash
+go version
+```
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/KvngRagnar/go-reloaded.git
+```
+
+Move into the project directory:
+
+```bash
+cd go-reloaded
+```
+
+## Usage
+
+The application expects an input file and an output file.
+
+Run:
+
+```bash
+go run . input.txt output.txt
+```
+
+Where:
+
+- `input.txt` is the file containing the original text.
+- `output.txt` is the destination for the processed text.
+
+The program reads the input file, applies the transformations, and writes the result to the output file.
+
+## How It Works
+
+The main processing flow applies three stages:
+
+1. Case and number transformations.
+2. Punctuation and quotation formatting.
+3. Article correction.
+
+The processed text is then written to the specified output file.
+
+## What This Project Demonstrates
+
+- Reading and writing files in Go.
+- Working with strings and text transformations.
+- Breaking application logic into functions.
+- Handling command-line arguments.
+- Applying regular expressions to text-processing problems.
+- Implementing a multi-stage processing workflow.
+
+## Future Improvements
+
+- Add automated tests for individual transformation rules.
+- Improve error handling for invalid input and file operations.
+- Expand edge-case coverage for punctuation and quotation formatting.
+- Add clearer command-line error messages and usage documentation.
+
+## Author
+
+**Godwin Emaikwu**
+
+- GitHub: [@KvngRagnar](https://github.com/KvngRagnar)
+- LinkedIn: [Godwin Emaikwu](https://linkedin.com/in/godwin-emaikwu-61a58a245)
+
+---
+
+Built as a practical exercise in Go programming and text processing.
